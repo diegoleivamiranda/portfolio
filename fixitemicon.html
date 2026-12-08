@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FixItemIcon · Addons WowAura</title>
+<title>FixItemIcon 2.0 · Addons WowAura</title>
 <meta name="description" content="FixItemIcon para World of Warcraft 3.3.5a: muestra correctamente los objetos de la temporada de arenas (anillos y cinturones coléricos) en lugar del signo de pregunta rojo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -32,7 +32,16 @@
   .meta span{font-size:.8rem;border:1px solid var(--line);background:var(--panel);padding:3px 10px;border-radius:7px;color:var(--muted)}
   .meta b{color:var(--text);font-weight:600}
   .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:10px}
-  .btn.off{background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+  .actions{display:flex;gap:12px;flex-wrap:wrap}
+  .btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1306}
+  .btn.ghost{border:1px solid var(--line);background:var(--panel);color:var(--text)}
+  .btn:hover{filter:brightness(1.1)}
+  .features{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .feat{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .feat h3{font-size:1rem;margin-bottom:6px}
+  .feat p{color:var(--muted);font-size:.92rem}
+  .feat.new{border-color:rgba(123,92,255,.55);background:linear-gradient(180deg,rgba(123,92,255,.14),var(--panel))}
+  .tagNew{font-size:.68rem;background:rgba(123,92,255,.25);color:#cbbfff;padding:1px 7px;border-radius:5px;margin-left:6px;vertical-align:middle}
 
   /* antes / después */
   .compare{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;background:var(--panel);
@@ -78,11 +87,15 @@
       <h1>FixItemIcon</h1>
       <p class="lead">Hace que los objetos de la temporada de arenas, como los <b>anillos</b> y <b>cinturones coléricos</b>, se vean con su ícono real y no con el <b style="color:#ff6b6b">«?» rojo</b>.</p>
       <div class="meta">
+        <span>Versión <b>2.0</b></span>
         <span>Cliente <b>3.3.5a</b></span>
-        <span>Idioma <b>Español</b></span>
+        <span>Tamaño <b>2 KB</b></span>
         <span>Para <b>WowAura</b></span>
       </div>
-      <span class="btn off">Descarga próximamente</span>
+      <div class="actions">
+        <a class="btn gold" href="descargas/FixItemIcon-v2.0.zip" download>⬇ Descargar .zip</a>
+        <a class="btn ghost" href="https://github.com/diegoleivamiranda/portfolio/tree/main/addons/FixItemIcon-v2.0/FixItemIcon" target="_blank" rel="noopener">&lt;/&gt; Ver el código en GitHub</a>
+      </div>
     </div>
 
     <div class="compare" aria-label="Antes y después de FixItemIcon">
@@ -101,6 +114,15 @@
     </div>
   </header>
 
+  <h2>Funciones</h2>
+  <div class="features">
+    <div class="feat"><h3>🎒 Bolsas</h3><p>Los objetos que aparecían con el «?» rojo muestran su ícono real dentro de tus bolsas y del banco.</p></div>
+    <div class="feat"><h3>⚔️ Barras de acción</h3><p>Si ponés uno de esos objetos en una barra de acción, también se ve con su ícono correcto.</p></div>
+    <div class="feat"><h3>👜 Ranuras de bolsas</h3><p>Corrige el ícono de las bolsas equipadas en la barra de bolsas del personaje.</p></div>
+    <div class="feat new"><h3>💰 Devolver al vendedor <span class="tagNew">Nuevo en 2.0</span></h3><p>Ahora se pueden devolver al vendedor los objetos de Tier 10 santificados, cosa que la versión anterior impedía.</p></div>
+    <div class="feat"><h3>🐻 Hoja de personaje del druida</h3><p>Incluye una corrección para los cálculos de crítico y regeneración en la ventana de personaje del druida.</p></div>
+  </div>
+
   <h2>Anillos coléricos</h2>
   <p class="sub">Pasá el mouse sobre cada objeto para ver su descripción completa.</p>
   <div class="items" id="rings"></div>
@@ -112,9 +134,10 @@
   <h2>Instalación</h2>
   <div class="box">
     <ol>
-      <li>Descargá el <code>.zip</code> de FixItemIcon (disponible pronto en esta página).</li>
+      <li>Descargá <code>FixItemIcon-v2.0.zip</code> con el botón de arriba.</li>
       <li>Cerrá el juego si está abierto.</li>
       <li>Descomprimí el archivo (clic derecho → <em>Extraer todo…</em>).</li>
+      <li>Si tenías una versión anterior, borrá la carpeta <code>FixItemIcon</code> vieja.</li>
       <li>Copiá la carpeta <code>FixItemIcon</code> dentro de <code>World of Warcraft\Interface\AddOns\</code>.</li>
       <li>Abrí el juego. En la pantalla de personajes, hacé clic en <em>AddOns</em> y verificá que esté activado.</li>
       <li>Abrí tus bolsas: los anillos y cinturones coléricos ya se ven con su ícono.</li>
@@ -124,7 +147,7 @@
 </div>
 
 <footer>
-  Adaptado y modificado por <strong>Ozmage</strong> para <strong>WowAura</strong> ·
+  FixItemIcon original de <strong>Músico</strong>. Modificado por <strong>Ozmage</strong> para <strong>WowAura</strong> ·
   <a href="https://diego-leiva.com/" target="_blank" rel="noopener">diego-leiva.com</a>
 </footer>
 
