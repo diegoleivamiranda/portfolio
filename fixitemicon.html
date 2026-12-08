@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FixItemIcon · Addons WowAura</title>
+<meta name="description" content="FixItemIcon para World of Warcraft 3.3.5a: muestra correctamente los objetos de la temporada de arenas (anillos y cinturones coléricos) en lugar del signo de pregunta rojo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>const whTooltips = {colorLinks: true, iconizeLinks: false, renameLinks: false};</script>
+<script src="https://wow.zamimg.com/js/tooltips.js"></script>
+<style>
+  :root{
+    --bg:#0b0d12; --panel:#141821; --panel2:#1a1f2b; --line:#262d3b;
+    --text:#e6e8ee; --muted:#9aa3b5; --gold:#e0b45a; --gold2:#f5d58a; --aura:#7b5cff; --epic:#a335ee;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;
+    background-image:radial-gradient(ellipse at top,rgba(123,92,255,.18),transparent 60%);min-height:100vh}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  .back{display:inline-block;margin-top:26px;color:var(--muted);text-decoration:none;font-size:.95rem}
+  .back:hover{color:var(--gold)}
+
+  header{padding:30px 0 10px;display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center}
+  .badge{display:inline-block;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);
+    border:1px solid rgba(224,180,90,.4);padding:4px 12px;border-radius:999px;margin-bottom:14px}
+  h1{font-family:Cinzel,serif;font-weight:800;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.1;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);margin:14px 0 18px;font-size:1.05rem}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+  .meta span{font-size:.8rem;border:1px solid var(--line);background:var(--panel);padding:3px 10px;border-radius:7px;color:var(--muted)}
+  .meta b{color:var(--text);font-weight:600}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:10px}
+  .btn.off{background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+
+  /* antes / después */
+  .compare{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;background:var(--panel);
+    border:1px solid var(--line);border-radius:16px;padding:22px}
+  .side h4{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px;text-align:center}
+  .side.bad h4{color:#ff6b6b} .side.good h4{color:#7ee787}
+  .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .slot{aspect-ratio:1;border-radius:6px;border:2px solid #3a3a3a;background:#0f1218 center/cover no-repeat;position:relative}
+  .slot.q{background-image:url(https://wow.zamimg.com/images/wow/icons/large/inv_misc_questionmark.jpg);filter:hue-rotate(-40deg) saturate(2.2) brightness(.85)}
+  .slot.ok{border-color:var(--epic);box-shadow:0 0 8px rgba(163,53,238,.45)}
+  .arrow{font-size:1.8rem;color:var(--gold)}
+
+  h2{font-family:Cinzel,serif;color:var(--gold2);font-size:1.6rem;margin:50px 0 8px}
+  .sub{color:var(--muted);margin-bottom:18px}
+  .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+  .item{display:flex;gap:14px;align-items:center;background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-decoration:none;transition:border-color .2s}
+  .item:hover{border-color:rgba(163,53,238,.7)}
+  .item .ic{width:48px;height:48px;flex:none;border-radius:7px;border:2px solid var(--epic);background:#0f1218 center/cover no-repeat;
+    box-shadow:0 0 10px rgba(163,53,238,.35)}
+  .item b{display:block;color:#c77dff;font-weight:600;font-size:.95rem;line-height:1.3}
+  .item small{color:var(--muted);font-size:.8rem}
+
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+  .box ol,.box ul{padding-left:20px;color:var(--muted)}
+  .box li{margin:5px 0}
+  code{background:#0f1218;color:var(--gold2);padding:2px 6px;border-radius:5px;font-size:.88em}
+  .note{font-size:.82rem;color:var(--muted);margin-top:14px}
+
+  footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:var(--muted);font-size:.9rem;margin-top:60px}
+  footer a{color:var(--gold)}
+  @media (max-width:820px){ header{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <a class="back" href="./">← Todos los addons</a>
+
+  <header>
+    <div>
+      <span class="badge">World of Warcraft 3.3.5a</span>
+      <h1>FixItemIcon</h1>
+      <p class="lead">Hace que los objetos de la temporada de arenas, como los <b>anillos</b> y <b>cinturones coléricos</b>, se vean con su ícono real y no con el <b style="color:#ff6b6b">«?» rojo</b>.</p>
+      <div class="meta">
+        <span>Cliente <b>3.3.5a</b></span>
+        <span>Idioma <b>Español</b></span>
+        <span>Para <b>WowAura</b></span>
+      </div>
+      <span class="btn off">Descarga próximamente</span>
+    </div>
+
+    <div class="compare" aria-label="Antes y después de FixItemIcon">
+      <div class="side bad">
+        <h4>Sin el addon</h4>
+        <div class="slots">
+          <div class="slot q"></div><div class="slot q"></div><div class="slot q"></div><div class="slot q"></div>
+          <div class="slot q"></div><div class="slot q"></div><div class="slot q"></div><div class="slot q"></div>
+        </div>
+      </div>
+      <div class="arrow">➜</div>
+      <div class="side good">
+        <h4>Con FixItemIcon</h4>
+        <div class="slots" id="after"></div>
+      </div>
+    </div>
+  </header>
+
+  <h2>Anillos coléricos</h2>
+  <p class="sub">Pasá el mouse sobre cada objeto para ver su descripción completa.</p>
+  <div class="items" id="rings"></div>
+
+  <h2>Cinturones coléricos</h2>
+  <p class="sub">De tela, cuero, malla y placas, para todas las especializaciones.</p>
+  <div class="items" id="belts"></div>
+
+  <h2>Instalación</h2>
+  <div class="box">
+    <ol>
+      <li>Descargá el <code>.zip</code> de FixItemIcon (disponible pronto en esta página).</li>
+      <li>Cerrá el juego si está abierto.</li>
+      <li>Descomprimí el archivo (clic derecho → <em>Extraer todo…</em>).</li>
+      <li>Copiá la carpeta <code>FixItemIcon</code> dentro de <code>World of Warcraft\Interface\AddOns\</code>.</li>
+      <li>Abrí el juego. En la pantalla de personajes, hacé clic en <em>AddOns</em> y verificá que esté activado.</li>
+      <li>Abrí tus bolsas: los anillos y cinturones coléricos ya se ven con su ícono.</li>
+    </ol>
+    <p class="note">Íconos y descripciones de los objetos: <a href="https://www.wowhead.com/wotlk/" target="_blank" rel="noopener" style="color:var(--gold)">Wowhead</a>. World of Warcraft es una marca de Blizzard Entertainment.</p>
+  </div>
+</div>
+
+<footer>
+  Adaptado y modificado por <strong>Ozmage</strong> para <strong>WowAura</strong> ·
+  <a href="https://diego-leiva.com/" target="_blank" rel="noopener">diego-leiva.com</a>
+</footer>
+
+<script>
+  const ICON = n => `https://wow.zamimg.com/images/wow/icons/large/${n}.jpg`;
+  const rings = [
+    [51336, "Sortija de dominancia", "Anillo · Poder con hechizos", "inv_jewelry_ring_60"],
+    [51358, "Sortija de triunfo",   "Anillo · Poder de ataque",    "inv_jewelry_ring_60"],
+  ];
+  const belts = [
+    [51327, "Cordón de dominancia",          "Tela",   "inv_belt_70"],
+    [51337, "Cordón de prontitud",           "Tela",   "inv_belt_78"],
+    [51365, "Cordón de salvación",          "Tela",   "inv_belt_78"],
+    [51343, "Cinturón de dominancia",          "Cuero",  "inv_belt_46"],
+    [51340, "Cinturón de salvación",          "Cuero",  "inv_belt_46"],
+    [51368, "Cinturón de triunfo",            "Cuero",  "inv_belt_74"],
+    [51374, "Guardarrenes de dominancia",    "Malla",  "inv_belt_46"],
+    [51371, "Guardarrenes de salvación",    "Malla",  "inv_belt_46"],
+    [51350, "Guardarrenes de triunfo",      "Malla",  "inv_belt_72"],
+    [51359, "Faja de salvación",        "Placas", "inv_belt_48b"],
+    [51362, "Faja de triunfo",          "Placas", "inv_belt_48c"],
+  ];
+  const card = ([id, name, type, icon]) => `
+    <a class="item" href="https://www.wowhead.com/wotlk/es/item=${id}" target="_blank" rel="noopener" data-wowhead="item=${id}&domain=wotlk/es">
+      <span class="ic" style="background-image:url(${ICON(icon)})"></span>
+      <span><b>${name} de Gladiador colérico</b><small>${type}</small></span>
+    </a>`;
+  document.getElementById('rings').innerHTML = rings.map(card).join('');
+  document.getElementById('belts').innerHTML = belts.map(card).join('');
+  const after = ["inv_jewelry_ring_60","inv_belt_48c","inv_belt_70","inv_belt_74","inv_belt_72","inv_jewelry_ring_60","inv_belt_48b","inv_belt_78"];
+  document.getElementById('after').innerHTML = after.map(i => `<div class="slot ok" style="background-image:url(${ICON(i)})"></div>`).join('');
+</script>
+</body>
+</html>
