@@ -16,14 +16,15 @@ local DEFAULT_ALPHA = 0.35
 local function GetSettings()
 	local profile = Recount.db and Recount.db.profile
 	if not profile then
-		return { show = true, alpha = DEFAULT_ALPHA }
+		return { alpha = DEFAULT_ALPHA }
 	end
 	if type(profile.AuraLogo) ~= "table" then
 		profile.AuraLogo = {}
 	end
 	local s = profile.AuraLogo
-	if s.show == nil then s.show = true end
 	if type(s.alpha) ~= "number" then s.alpha = DEFAULT_ALPHA end
+	if s.alpha < 0.15 then s.alpha = 0.15 end
+	s.show = nil -- [Aura] ya no se puede ocultar el logo
 	return s
 end
 
@@ -33,11 +34,7 @@ function Recount:UpdateAuraLogo()
 	local logo = win and win.AuraLogo
 	if not logo then return end
 
-	local s = GetSettings()
-	if not s.show then
-		logo:Hide()
-		return
-	end
+	local s = GetSettings() -- el logo siempre se muestra; solo se ajusta la opacidad
 
 	local areaW = (win:GetWidth() or 0) - 12
 	local areaH = (win:GetHeight() or 0) - 38
@@ -107,22 +104,13 @@ local function CreateAboutPanel()
 	changes:SetJustifyH("LEFT")
 	changes:SetText(L["AboutChanges"])
 
-	-- Casilla: mostrar u ocultar el logo de fondo
-	local check = CreateFrame("CheckButton", "RecountAuraLogoCheck", panel, "InterfaceOptionsCheckButtonTemplate")
-	check:SetPoint("TOPLEFT", changes, "BOTTOMLEFT", -2, -14)
-	_G[check:GetName() .. "Text"]:SetText(L["Show Aura Logo"])
-	check:SetScript("OnClick", function(self)
-		GetSettings().show = self:GetChecked() and true or false
-		Recount:UpdateAuraLogo()
-	end)
-
 	-- Deslizador: opacidad del logo
 	local slider = CreateFrame("Slider", "RecountAuraLogoAlpha", panel, "OptionsSliderTemplate")
-	slider:SetPoint("TOPLEFT", check, "BOTTOMLEFT", 6, -24)
+	slider:SetPoint("TOPLEFT", changes, "BOTTOMLEFT", 4, -34)
 	slider:SetWidth(220)
-	slider:SetMinMaxValues(0.05, 1)
+	slider:SetMinMaxValues(0.15, 1)
 	slider:SetValueStep(0.05)
-	_G[slider:GetName() .. "Low"]:SetText("5%")
+	_G[slider:GetName() .. "Low"]:SetText("15%")
 	_G[slider:GetName() .. "High"]:SetText("100%")
 	slider:SetScript("OnValueChanged", function(self, value)
 		value = math.floor(value * 100 + 0.5) / 100
@@ -137,7 +125,6 @@ local function CreateAboutPanel()
 
 	panel:SetScript("OnShow", function()
 		local s = GetSettings()
-		check:SetChecked(s.show)
 		slider:SetValue(s.alpha)
 	end)
 

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Recount Aura · Addons WowAura</title>
-<meta name="description" content="Recount para World of Warcraft 3.3.5a traducido completamente al español, con el logo de la Comunidad Aura de fondo. Medidor de daño, sanación y más.">
+<meta name="description" content="Recount para World of Warcraft 3.3.5a traducido completamente al español. Medidor de daño, sanación y más.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -74,7 +74,7 @@
     <div>
       <span class="badge">World of Warcraft 3.3.5a</span>
       <h1>Recount Aura</h1>
-      <p class="lead">El medidor de <b>daño</b>, <b>sanación</b>, muertes, disipaciones e interrupciones de siempre, ahora <b>100&nbsp;% en español</b> y con el logo de la <b>Comunidad Aura</b> de fondo.</p>
+      <p class="lead">El medidor de <b>daño</b>, <b>sanación</b>, muertes, disipaciones e interrupciones de siempre, ahora <b>100&nbsp;% en español</b>.</p>
       <div class="meta">
         <span>Versión <b>r1127 Aura</b></span>
         <span>Cliente <b>3.3.5a</b></span>
@@ -88,8 +88,8 @@
     </div>
 
     <figure class="shot">
-      <img src="img/recount/ventana-principal.png" alt="Ventana principal de Recount Aura mostrando el daño realizado con el logo de Comunidad Aura de fondo" width="338" height="322">
-      <figcaption>Ventana principal en una banda real, con el logo de fondo.</figcaption>
+      <img src="img/recount/ventana-principal.png" alt="Ventana principal de Recount Aura mostrando el daño realizado" width="338" height="322">
+      <figcaption>Ventana principal en una banda real.</figcaption>
     </figure>
   </header>
 
@@ -97,24 +97,29 @@
   <p class="sub">Todo lo que se modificó respecto del Recount original (r1127).</p>
   <div class="features">
     <div class="feat new"><h3>🇪🇸 Todo en español <span class="tagNew">Nuevo</span></h3><p>Se tradujeron las más de 400 frases del addon. Se ve en español aunque el juego esté en inglés: ventanas, menús, informes al chat y teclas rápidas.</p></div>
-    <div class="feat new"><h3>🛡️ Logo de Comunidad Aura <span class="tagNew">Nuevo</span></h3><p>El logo aparece centrado y semitransparente detrás de las barras de la ventana principal, y se acomoda solo al cambiar el tamaño.</p></div>
-    <div class="feat new"><h3>ℹ️ Panel «Acerca de» <span class="tagNew">Nuevo</span></h3><p>En <em>Interfaz → Accesorios → Recount → Acerca de</em>: créditos, lista de cambios, una casilla para mostrar u ocultar el logo y una barra para su opacidad.</p></div>
+    <div class="feat new"><h3>ℹ️ Panel «Acerca de» <span class="tagNew">Nuevo</span></h3><p>En <em>Interfaz → Accesorios → Recount → Acerca de</em>: créditos y lista de cambios de esta versión.</p></div>
+    <div class="feat new"><h3>⌨️ Comandos en español <span class="tagNew">Nuevo</span></h3><p>Los comandos de siempre en inglés siguen andando, y ahora también podés escribirlos en español. Mirá la tabla más abajo.</p></div>
     <div class="feat"><h3>📝 Textos que estaban fijos</h3><p>También se tradujeron los mensajes del chat, las ventanas en tiempo real (DPS de la banda, Latencia…), los nombres de las clases y los gráficos.</p></div>
     <div class="feat"><h3>👤 Panel de perfiles</h3><p>Las opciones de perfiles están en español sin modificar la librería compartida, así que no afecta a otros addons.</p></div>
     <div class="feat"><h3>💾 Datos guardados intactos</h3><p>Si ya usabas Recount, tus combates y tu configuración se conservan al actualizar.</p></div>
   </div>
 
   <h2>Comandos de chat</h2>
-  <p class="sub">Se escriben en el chat del juego con <code>/rc</code> o <code>/recount</code>. Ahora están en español.</p>
+  <p class="sub">Se escriben en el chat del juego. Los comandos de siempre en inglés siguen funcionando igual, y ahora además tienen su versión en español.</p>
   <table>
-    <thead><tr><th>Comando</th><th>Qué hace</th><th>Antes era</th></tr></thead>
+    <thead><tr><th>En inglés</th><th>En español</th><th>Qué hace</th></tr></thead>
     <tbody>
-      <tr><td><code>/rc mostrar</code></td><td>Muestra la ventana principal</td><td><code>/rc show</code></td></tr>
-      <tr><td><code>/rc reiniciar</code></td><td>Borra los datos de combate</td><td><code>/rc reset</code></td></tr>
-      <tr><td><code>/rc pausa</code></td><td>Pausa o reanuda la recolección de datos</td><td><code>/rc pause</code></td></tr>
-      <tr><td><code>/rc config</code></td><td>Abre la configuración</td><td><code>/rc gui</code></td></tr>
-      <tr><td><code>/rc sinc</code></td><td>Activa o desactiva la sincronización</td><td><code>/rc sync</code></td></tr>
-      <tr><td><code>/rc version</code></td><td>Muestra la versión de Recount de la banda</td><td><code>/rc verChk</code></td></tr>
+      <tr><td><code>/recount show</code></td><td><code>/recount mostrar</code></td><td>Muestra la ventana principal</td></tr>
+      <tr><td><code>/recount hide</code></td><td><code>/recount ocultar</code></td><td>Oculta la ventana principal</td></tr>
+      <tr><td><code>/recount toggle</code></td><td><code>/recount alternar</code></td><td>Muestra u oculta la ventana principal</td></tr>
+      <tr><td><code>/recount reset</code></td><td><code>/recount reiniciar</code></td><td>Borra los datos de combate</td></tr>
+      <tr><td><code>/recount pause</code></td><td><code>/recount pausa</code></td><td>Pausa o reanuda la recolección de datos</td></tr>
+      <tr><td><code>/recount config</code></td><td><code>/recount configurar</code></td><td>Abre la ventana de configuración</td></tr>
+      <tr><td><code>/recount gui</code></td><td><code>/recount interfaz</code></td><td>Abre las opciones avanzadas</td></tr>
+      <tr><td><code>/recount lock</code></td><td><code>/recount bloquear</code></td><td>Bloquea o desbloquea las ventanas</td></tr>
+      <tr><td><code>/recount resetpos</code></td><td><code>/recount reiniciarpos</code></td><td>Restablece la posición de las ventanas</td></tr>
+      <tr><td><code>/recount sync</code></td><td><code>/recount sinc</code></td><td>Activa o desactiva la sincronización</td></tr>
+      <tr><td><code>/recount verChk</code></td><td><code>/recount version</code></td><td>Muestra la versión de Recount de la banda</td></tr>
     </tbody>
   </table>
 
@@ -125,9 +130,9 @@
       <li>Cerrá el juego si está abierto.</li>
       <li>Si ya tenías Recount, renombrá la carpeta <code>Recount</code> vieja (por ejemplo a <code>Recount_viejo</code>) para tener un respaldo.</li>
       <li>Descomprimí el archivo (clic derecho → <em>Extraer todo…</em>) dentro de <code>World of Warcraft\Interface\AddOns\</code>.</li>
-      <li>Verificá que quede <code>AddOns\Recount\Recount.toc</code>. La carpeta tiene que llamarse exactamente <code>Recount</code> o el logo no carga.</li>
+      <li>Verificá que quede <code>AddOns\Recount\Recount.toc</code>. La carpeta tiene que llamarse exactamente <code>Recount</code> para que funcione bien.</li>
       <li>Abrí el juego. En la pantalla de personajes, hacé clic en <em>AddOns</em> y verificá que diga <b>Recount (Aura)</b> y esté activado.</li>
-      <li>Ya en el juego, escribí <code>/rc mostrar</code>: vas a ver la ventana en español con el logo de fondo.</li>
+      <li>Ya en el juego, escribí <code>/recount show</code> (o <code>/recount mostrar</code>): vas a ver la ventana en español.</li>
     </ol>
     <p class="note">World of Warcraft es una marca de Blizzard Entertainment.</p>
   </div>
@@ -135,7 +140,8 @@
 
 <footer>
   Recount original de <strong>Cryect</strong> y <strong>Elsia</strong>. Adaptado y modificado por <strong>Ozmage</strong> para <strong>WowAura</strong> ·
-  <a href="https://diego-leiva.com/" target="_blank" rel="noopener">diego-leiva.com</a>
+  <a href="https://diego-leiva.com/" target="_blank" rel="noopener">diego-leiva.com</a> ·
+  <a href="http://wowaura.com/" target="_blank" rel="noopener">wowaura.com</a>
 </footer>
 </body>
 </html>

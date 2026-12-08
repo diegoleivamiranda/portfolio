@@ -678,6 +678,27 @@ Recount.consoleOptions = {
 	}
 }
 
+-- [Aura] Alias en español de los comandos de chat (/rc mostrar, /rc reiniciar...).
+-- Los comandos originales en inglés siguen funcionando igual.
+do
+	local AuraAlias = {
+		show = "mostrar", hide = "ocultar", toggle = "alternar",
+		config = "configurar", gui = "interfaz",
+		reset = "reiniciar", resetpos = "reiniciarpos", lock = "bloquear",
+		pause = "pausa", sync = "sinc", verChk = "version",
+	}
+	local args = Recount.consoleOptions.args
+	for en, es in pairs(AuraAlias) do
+		if args[en] and not args[es] then
+			local alias = {}
+			for k, v in pairs(args[en]) do alias[k] = v end
+			alias.dialogHidden = true -- solo para el chat, no se duplica en el panel
+			alias.order = (alias.order or 100) + 0.5
+			args[es] = alias
+		end
+	end
+end
+
 Recount.consoleOptions2 = deepcopy(Recount.consoleOptions)	
 
 Recount.consoleOptions2.args.report = {
