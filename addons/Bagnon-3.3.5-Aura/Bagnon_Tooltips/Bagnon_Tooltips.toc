@@ -1,0 +1,7 @@
+## Interface: 30300
+## Title: Bagnon Tooltips
+## Author: Tuller (adaptado por Ozmage para WowAura)
+## Notes: Muestra en las descripciones qué personajes tienen cada objeto. Adaptado y modificado por Ozmage para WowAura
+## RequiredDeps: Bagnon_Forever
+localization\localization.lua
+tooltips.lua

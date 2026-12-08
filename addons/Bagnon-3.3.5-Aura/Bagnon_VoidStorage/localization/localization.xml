@@ -1,0 +1,4 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+	<!-- [Aura] solo español (España) -->
+	<Script file="en.lua"/>
+</Ui>

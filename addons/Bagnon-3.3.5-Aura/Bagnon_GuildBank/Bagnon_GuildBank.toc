@@ -1,0 +1,10 @@
+## Interface: 30300
+## Title: Bagnon Guild Bank
+## Author: Tuller (adaptado por Ozmage para WowAura)
+## Notes: Banco de hermandad en una sola ventana. Adaptado y modificado por Ozmage para WowAura
+## Version: 1.0.0
+## RequiredDeps: Bagnon
+## LoadOnDemand: 1
+## DefaultState: disabled 
+main.lua
+components.xml

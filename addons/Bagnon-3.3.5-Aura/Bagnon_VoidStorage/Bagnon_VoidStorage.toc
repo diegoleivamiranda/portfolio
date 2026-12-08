@@ -1,0 +1,11 @@
+## Interface: 30300
+## Title: Bagnon Void Storage
+## Author: Jaliborc (João Cardoso) (adaptado por Ozmage para WowAura)
+## Notes: Depósito del Vacío en una sola ventana. Adaptado y modificado por Ozmage para WowAura
+## RequiredDeps: Bagnon
+## LoadOnDemand: 1
+## Version: 6.2.4
+
+localization\localization.xml
+components\components.xml
+main.lua

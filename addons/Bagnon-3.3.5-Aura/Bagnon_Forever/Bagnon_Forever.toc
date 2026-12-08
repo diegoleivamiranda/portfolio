@@ -1,0 +1,9 @@
+## Interface: 30300
+## Title: Bagnon Forever
+## Notes: Guarda los objetos de todos tus personajes. Adaptado y modificado por Ozmage para WowAura
+## Author: Tuller (adaptado por Ozmage para WowAura)
+## Version: 1.1.2
+## SavedVariables: BagnonForeverDB
+## LoadOnDemand: 0
+db.lua
+ui.xml

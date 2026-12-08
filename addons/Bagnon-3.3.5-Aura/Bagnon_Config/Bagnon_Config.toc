@@ -1,0 +1,9 @@
+## Interface: 30300
+## Title: Bagnon Config
+## Notes: Opciones de Bagnon. Adaptado y modificado por Ozmage para WowAura
+## Author: Tuller (adaptado por Ozmage para WowAura)
+## Dependencies: Bagnon
+## LoadOnDemand: 1
+localization.xml
+widgets.xml
+panels.xml

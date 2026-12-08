@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bagnon Aura 2.13.3 · Addons WowAura</title>
+<meta name="description" content="Bagnon para World of Warcraft 3.3.5a, traducido al español y adaptado por Ozmage para la Comunidad WowAura.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0d12; --panel:#141821; --panel2:#1a1f2b; --line:#262d3b;
+    --text:#e6e8ee; --muted:#9aa3b5; --gold:#e0b45a; --gold2:#f5d58a; --aura:#7b5cff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;
+    background-image:radial-gradient(ellipse at top,rgba(123,92,255,.18),transparent 60%);min-height:100vh}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  .back{display:inline-block;margin-top:26px;color:var(--muted);text-decoration:none;font-size:.95rem}
+  .back:hover{color:var(--gold)}
+
+  header{padding:30px 0 30px;display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center}
+  .badge{display:inline-block;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);
+    border:1px solid rgba(224,180,90,.4);padding:4px 12px;border-radius:999px;margin-bottom:14px}
+  h1{font-family:Cinzel,serif;font-weight:800;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.1;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);margin:14px 0 18px;font-size:1.05rem}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+  .meta span{font-size:.8rem;border:1px solid var(--line);background:var(--panel);padding:3px 10px;border-radius:7px;color:var(--muted)}
+  .meta b{color:var(--text);font-weight:600}
+  .actions{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:10px}
+  .btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1306}
+  .btn.ghost{border:1px solid var(--line);background:var(--panel);color:var(--text)}
+  .btn:hover{filter:brightness(1.1)}
+  .hero img{width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.5);cursor:zoom-in;display:block}
+
+  h2{font-family:Cinzel,serif;color:var(--gold2);font-size:1.6rem;margin:50px 0 18px}
+  .features{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+  .feat{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .feat h3{font-size:1.02rem;margin-bottom:8px;display:flex;gap:8px;align-items:center}
+  .feat h3 .ic{font-size:1.15rem}
+  .feat ul{padding-left:18px;color:var(--muted);font-size:.93rem}
+  .feat li{margin:3px 0}
+  .feat.aura{border-color:rgba(123,92,255,.55);background:linear-gradient(180deg,rgba(123,92,255,.14),var(--panel))}
+  .tagAura{font-size:.68rem;background:rgba(123,92,255,.25);color:#cbbfff;padding:1px 7px;border-radius:5px;margin-left:auto}
+
+  .gallery{columns:3 260px;column-gap:16px}
+  .gallery figure{break-inside:avoid;margin:0 0 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .gallery img{width:100%;display:block;cursor:zoom-in;transition:opacity .2s}
+  .gallery img:hover{opacity:.88}
+  .gallery figcaption{padding:9px 12px;font-size:.85rem;color:var(--muted)}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+  .box ol,.box ul{padding-left:20px;color:var(--muted)}
+  .box li{margin:5px 0}
+  code{background:#0f1218;color:var(--gold2);padding:2px 6px;border-radius:5px;font-size:.88em}
+  table{width:100%;border-collapse:collapse;font-size:.92rem}
+  td{padding:7px 4px;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top}
+  td:first-child{white-space:nowrap;padding-right:14px}
+
+  footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:var(--muted);font-size:.9rem;margin-top:60px}
+  footer a{color:var(--gold)}
+
+  #lb{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:50;padding:30px;cursor:zoom-out}
+  #lb.on{display:flex}
+  #lb img{max-width:100%;max-height:100%;border-radius:10px}
+
+  @media (max-width:820px){ header,.two{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <a class="back" href="./">← Todos los addons</a>
+
+  <header>
+    <div>
+      <span class="badge">World of Warcraft 3.3.5a</span>
+      <h1>Bagnon Aura</h1>
+      <p class="lead">Inventario, banco, llavero y banco de hermandad, cada uno en una sola ventana ordenada. Traducido al español y adaptado para la Comunidad Aura.</p>
+      <div class="meta">
+        <span>Versión <b>2.13.3 (WowAura)</b></span>
+        <span>Cliente <b>3.3.5a</b></span>
+        <span>Idioma <b>Español</b></span>
+        <span>Tamaño <b>494 KB</b></span>
+      </div>
+      <div class="actions">
+        <a class="btn gold" href="descargas/Bagnon-3.3.5-Aura.zip" download>⬇ Descargar .zip</a>
+        <a class="btn ghost" href="https://github.com/diegoleivamiranda/portfolio/tree/main/addons/Bagnon-3.3.5-Aura" target="_blank" rel="noopener">&lt;/&gt; Ver el código en GitHub</a>
+      </div>
+    </div>
+    <div class="hero"><img src="img/bagnon/vista-general.jpg" alt="Bagnon Aura en el juego: banco de hermandad, opciones e inventario"></div>
+  </header>
+
+  <h2>Funciones</h2>
+  <div class="features">
+    <div class="feat aura">
+      <h3><span class="ic">✨</span> Cambios de WowAura <span class="tagAura">Exclusivo</span></h3>
+      <ul>
+        <li>Traducción completa al español: ventanas, opciones, ayudas y comandos.</li>
+        <li>Nombre del personaje y logo de Comunidad Aura en el inventario y el banco.</li>
+        <li>Opción <b>«Ver las bolsas con normalidad»</b> en cada ventana para volver a las bolsas originales del juego.</li>
+        <li>Comando <code>.bagnon</code> al estilo de los comandos del servidor, además de <code>/bagnon</code>.</li>
+        <li>Panel «Acerca de» con versión y registro de cambios.</li>
+      </ul>
+    </div>
+    <div class="feat">
+      <h3><span class="ic">🎒</span> Todo en una ventana</h3>
+      <ul>
+        <li>Todas tus bolsas juntas en una sola cuadrícula.</li>
+        <li>Banco y llavero con su propia ventana.</li>
+        <li>Banco de hermandad con pestañas y fondos de la hermandad.</li>
+        <li>Barra de bolsas para mostrar u ocultar cada bolsa.</li>
+      </ul>
+    </div>
+    <div class="feat">
+      <h3><span class="ic">🔍</span> Buscar y ordenar</h3>
+      <ul>
+        <li>Buscador de objetos: hacé doble clic en el título o usá el botón de la lupa.</li>
+        <li>Los objetos que no coinciden se atenúan.</li>
+        <li>Botón de escoba para ordenar todo con un clic.</li>
+      </ul>
+    </div>
+    <div class="feat">
+      <h3><span class="ic">👥</span> Objetos de todos tus personajes</h3>
+      <ul>
+        <li><b>Bagnon Forever</b> guarda el inventario y el banco de cada personaje.</li>
+        <li>Selector para ver las bolsas de tus otros personajes desde cualquiera.</li>
+        <li>Oro total de todos tus personajes en el reino.</li>
+        <li><b>Bagnon Tooltips</b> muestra en la descripción de cada objeto qué personajes lo tienen y cuántos.</li>
+      </ul>
+    </div>
+    <div class="feat">
+      <h3><span class="ic">🪟</span> Ajustes por ventana</h3>
+      <ul>
+        <li>Columnas, espaciado, escala, opacidad y capa.</li>
+        <li>Color de fondo y del borde de la ventana.</li>
+        <li>Mostrar u ocultar el dinero, la barra DataBroker y los botones de ordenar, buscar y opciones.</li>
+        <li>Invertir el orden de las casillas o separarlas por bolsa.</li>
+      </ul>
+    </div>
+    <div class="feat">
+      <h3><span class="ic">🎨</span> Colores y resaltado</h3>
+      <ul>
+        <li>Casillas vacías coloreadas según el tipo de bolsa: munición, profesión, fragmentos de alma y llavero.</li>
+        <li>Borde según la calidad del objeto y aviso de objetos de misión.</li>
+        <li>Brillo del resaltado ajustable.</li>
+      </ul>
+    </div>
+    <div class="feat">
+      <h3><span class="ic">⚡</span> Apertura automática</h3>
+      <ul>
+        <li>Abre el inventario solo al visitar el banco, un vendedor, la casa de subastas o el banco de hermandad.</li>
+        <li>También al comerciar, usar una profesión o abrir la ventana del personaje.</li>
+        <li>Activás solo los casos que quieras.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Capturas</h2>
+  <div class="gallery">
+    <figure><img src="img/bagnon/inventario.jpg" alt="Inventario" loading="lazy"><figcaption>Inventario con el nombre del personaje y el logo de Comunidad Aura</figcaption></figure>
+    <figure><img src="img/bagnon/ajustes-ventana.jpg" alt="Ajustes de ventana" loading="lazy"><figcaption>Ajustes de ventana</figcaption></figure>
+    <figure><img src="img/bagnon/apertura-automatica.jpg" alt="Apertura automática" loading="lazy"><figcaption>Apertura automática</figcaption></figure>
+    <figure><img src="img/bagnon/banco.jpg" alt="Banco" loading="lazy"><figcaption>Banco del personaje</figcaption></figure>
+    <figure><img src="img/bagnon/banco-hermandad.jpg" alt="Banco de hermandad" loading="lazy"><figcaption>Banco de hermandad con pestañas</figcaption></figure>
+    <figure><img src="img/bagnon/colores.jpg" alt="Colores" loading="lazy"><figcaption>Colores de las casillas</figcaption></figure>
+    <figure><img src="img/bagnon/acerca-de.jpg" alt="Acerca de" loading="lazy"><figcaption>Panel «Acerca de»</figcaption></figure>
+  </div>
+
+  <h2>Instalación y comandos</h2>
+  <div class="two">
+    <div class="box">
+      <ol>
+        <li>Descargá <code>Bagnon-3.3.5-Aura.zip</code> con el botón de arriba.</li>
+        <li>Cerrá el juego si está abierto.</li>
+        <li>Descomprimí el .zip (clic derecho → <em>Extraer todo…</em>).</li>
+        <li>Copiá <b>las 6 carpetas</b> (<code>Bagnon</code>, <code>Bagnon_Config</code>, <code>Bagnon_Forever</code>, <code>Bagnon_GuildBank</code>, <code>Bagnon_Tooltips</code> y <code>Bagnon_VoidStorage</code>) dentro de <code>World of Warcraft\Interface\AddOns\</code>.</li>
+        <li>Abrí el juego. En la pantalla de personajes, hacé clic en <em>AddOns</em> y verificá que estén activados.</li>
+        <li>Si tenías otra versión de Bagnon, borrala antes de copiar la nueva.</li>
+      </ol>
+    </div>
+    <div class="box">
+      <table>
+        <tr><td><code>/bagnon</code></td><td>Abre las opciones</td></tr>
+        <tr><td><code>/bagnon bolsas</code></td><td>Abre o cierra el inventario</td></tr>
+        <tr><td><code>/bagnon banco</code></td><td>Abre o cierra el banco</td></tr>
+        <tr><td><code>/bagnon llaves</code></td><td>Abre o cierra el llavero</td></tr>
+        <tr><td><code>/bagnon version</code></td><td>Muestra la versión</td></tr>
+        <tr><td><code>/bagnon ayuda</code></td><td>Lista de comandos</td></tr>
+      </table>
+      <p style="color:var(--muted);font-size:.88rem;margin-top:12px">También funcionan <code>/bgn</code> y <code>.bagnon</code>. Los comandos en inglés (<code>bags</code>, <code>bank</code>, <code>keys</code>) siguen funcionando.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Bagnon original creado por <strong>Tuller</strong>. Adaptado y modificado por <strong>Ozmage</strong> para <strong>WowAura</strong> ·
+  <a href="https://diego-leiva.com/" target="_blank" rel="noopener">diego-leiva.com</a>
+</footer>
+
+<div id="lb"><img alt=""></div>
+<script>
+  const lb = document.getElementById('lb'), lbi = lb.querySelector('img');
+  document.querySelectorAll('.gallery img, .hero img').forEach(i => i.addEventListener('click', () => { lbi.src = i.src; lbi.alt = i.alt; lb.classList.add('on'); }));
+  lb.addEventListener('click', () => lb.classList.remove('on'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
+</script>
+</body>
+</html>
