@@ -1,4 +1,163 @@
-Raid Roll
-Raid Roll assigns an ID to each raid member, performs a roll and announces the winner. It can also track player rolls for dropped loot.
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Addons WowAura · Ozmage</title>
+<meta name="description" content="Addons para World of Warcraft 3.3.5a adaptados y traducidos al español por Ozmage para la Comunidad WowAura.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0d12; --panel:#141821; --panel2:#1a1f2b; --line:#262d3b;
+    --text:#e6e8ee; --muted:#9aa3b5; --gold:#e0b45a; --gold2:#f5d58a; --aura:#7b5cff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;
+    background-image:radial-gradient(ellipse at top,rgba(123,92,255,.18),transparent 60%);min-height:100vh}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
 
-🔗 Download 
+  header{padding:70px 0 40px;text-align:center}
+  .badge{display:inline-block;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);
+    border:1px solid rgba(224,180,90,.4);padding:4px 12px;border-radius:999px;margin-bottom:18px}
+  h1{font-family:Cinzel,serif;font-weight:800;font-size:clamp(2rem,5vw,3.4rem);
+    background:linear-gradient(180deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  header p{color:var(--muted);max-width:620px;margin:14px auto 0}
+
+  .filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0 34px}
+  .filters input{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:10px 14px;border-radius:10px;
+    width:min(360px,100%);font:inherit}
+  .filters input:focus{outline:none;border-color:var(--gold)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;padding-bottom:60px}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;
+    overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+  .card:hover{transform:translateY(-4px);border-color:rgba(224,180,90,.55)}
+  .shot{aspect-ratio:16/9;background:#0f1218;display:flex;align-items:center;justify-content:center;color:#3c4558;
+    font-family:Cinzel,serif;font-size:1.6rem;border-bottom:1px solid var(--line)}
+  .shot img{width:100%;height:100%;object-fit:cover}
+  .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .card h2{font-family:Cinzel,serif;font-size:1.25rem;color:var(--gold2)}
+  .ver{font-size:.75rem;color:var(--muted);border:1px solid var(--line);padding:2px 8px;border-radius:6px;white-space:nowrap}
+  .card p{color:var(--muted);font-size:.95rem}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font-size:.72rem;background:rgba(123,92,255,.15);color:#b9a8ff;padding:2px 8px;border-radius:6px}
+  .btn{margin-top:auto;display:inline-flex;justify-content:center;align-items:center;gap:8px;text-decoration:none;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1306;font-weight:600;padding:11px 16px;border-radius:10px}
+  .btn:hover{filter:brightness(1.08)}
+  .btn.off{background:var(--panel2);color:var(--muted);border:1px solid var(--line);pointer-events:none}
+
+  .install{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin-bottom:60px}
+  .install h3{font-family:Cinzel,serif;color:var(--gold2);margin-bottom:12px}
+  .install ol{padding-left:20px;color:var(--muted)}
+  .install code{background:#0f1218;color:var(--gold2);padding:2px 6px;border-radius:5px;font-size:.9em}
+
+  footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:var(--muted);font-size:.9rem}
+  footer a{color:var(--gold)}
+  .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <span class="badge">World of Warcraft 3.3.5a</span>
+  <h1>Addons WowAura</h1>
+  <p>Addons adaptados y traducidos al español para la Comunidad Aura. Descargá, descomprimí y a jugar.</p>
+</header>
+
+<main class="wrap">
+  <div class="filters">
+    <input id="buscar" type="search" placeholder="Buscar addon…" aria-label="Buscar addon">
+  </div>
+
+  <section class="grid" id="grid"></section>
+
+  <section class="install">
+    <h3>Cómo instalar un addon</h3>
+    <ol>
+      <li>Descargá el archivo <code>.zip</code> del addon.</li>
+      <li>Descomprimilo (clic derecho → <em>Extraer todo…</em>).</li>
+      <li>Copiá la carpeta del addon dentro de <code>World of Warcraft\Interface\AddOns\</code>.</li>
+      <li>Abrí el juego y, en la pantalla de personajes, entrá a <em>AddOns</em> para verificar que esté activado.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  Adaptado y modificado por <strong>Ozmage</strong> para <strong>WowAura</strong> ·
+  <a href="https://diego-leiva.com/" target="_blank" rel="noopener">diego-leiva.com</a>
+</footer>
+
+<script>
+/* =========================================================
+   LISTA DE ADDONS — para agregar o cambiar uno, editá acá.
+   - nombre:      título de la tarjeta
+   - version:     número de versión
+   - descripcion: texto corto
+   - tags:        etiquetas
+   - imagen:      ruta a una captura (ej: "img/bagnon.png") o "" si no hay
+   - descarga:    enlace al .zip (ej: el de la Release) o "" si todavía no está
+   ========================================================= */
+const addons = [
+  {
+    nombre: "Bagnon Aura",
+    version: "v1.0",
+    descripcion: "Unifica todas tus bolsas y el banco en una sola ventana ordenada, con búsqueda de objetos. Traducido al español con el sello de la Comunidad Aura.",
+    tags: ["Inventario", "Interfaz"],
+    imagen: "",
+    descarga: ""
+  },
+  {
+    nombre: "RaidRoll Aura",
+    version: "v1.0",
+    descripcion: "Asigna un número a cada miembro de la banda, hace la tirada y anuncia al ganador. También registra las tiradas de los jugadores para el botín.",
+    tags: ["Bandas", "Botín"],
+    imagen: "",
+    descarga: ""
+  },
+  {
+    nombre: "FixItemIcon",
+    version: "v1.0",
+    descripcion: "Corrige los íconos de objetos que aparecen en blanco o con signo de pregunta en el cliente 3.3.5a.",
+    tags: ["Corrección", "Interfaz"],
+    imagen: "",
+    descarga: ""
+  },
+  {
+    nombre: "GMGenie Aura",
+    version: "v1.0",
+    descripcion: "Herramienta para el staff: tickets, HUD e información del jugador, con diseño oscuro, ventanas redimensionables, tamaño de letra ajustable y temas de color.",
+    tags: ["Staff / GM", "Herramientas"],
+    imagen: "",
+    descarga: ""
+  }
+];
+
+const grid = document.getElementById("grid");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function pintar(filtro = "") {
+  const f = filtro.trim().toLowerCase();
+  const lista = addons.filter(a => (a.nombre + " " + a.descripcion + " " + a.tags.join(" ")).toLowerCase().includes(f));
+  if (!lista.length) { grid.innerHTML = '<p class="empty">No se encontraron addons.</p>'; return; }
+  grid.innerHTML = lista.map(a => `
+    <article class="card">
+      <div class="shot">${a.imagen ? `<img src="${esc(a.imagen)}" alt="Captura de ${esc(a.nombre)}" loading="lazy">` : esc(a.nombre.split(" ")[0])}</div>
+      <div class="body">
+        <div class="top"><h2>${esc(a.nombre)}</h2><span class="ver">${esc(a.version)}</span></div>
+        <div class="tags">${a.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+        <p>${esc(a.descripcion)}</p>
+        ${a.descarga
+          ? `<a class="btn" href="${esc(a.descarga)}">⬇ Descargar</a>`
+          : `<span class="btn off">Próximamente</span>`}
+      </div>
+    </article>`).join("");
+}
+
+document.getElementById("buscar").addEventListener("input", e => pintar(e.target.value));
+pintar();
+</script>
+</body>
+</html>
