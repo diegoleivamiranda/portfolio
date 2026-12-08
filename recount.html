@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recount Aura · Addons WowAura</title>
+<meta name="description" content="Recount para World of Warcraft 3.3.5a traducido completamente al español, con el logo de la Comunidad Aura de fondo. Medidor de daño, sanación y más.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0d12; --panel:#141821; --panel2:#1a1f2b; --line:#262d3b;
+    --text:#e6e8ee; --muted:#9aa3b5; --gold:#e0b45a; --gold2:#f5d58a; --aura:#7b5cff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;
+    background-image:radial-gradient(ellipse at top,rgba(123,92,255,.18),transparent 60%);min-height:100vh}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  .back{display:inline-block;margin-top:26px;color:var(--muted);text-decoration:none;font-size:.95rem}
+  .back:hover{color:var(--gold)}
+
+  header{padding:30px 0 10px;display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center}
+  .badge{display:inline-block;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);
+    border:1px solid rgba(224,180,90,.4);padding:4px 12px;border-radius:999px;margin-bottom:14px}
+  h1{font-family:Cinzel,serif;font-weight:800;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.1;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);margin:14px 0 18px;font-size:1.05rem}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+  .meta span{font-size:.8rem;border:1px solid var(--line);background:var(--panel);padding:3px 10px;border-radius:7px;color:var(--muted)}
+  .meta b{color:var(--text);font-weight:600}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:10px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap}
+  .btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1306}
+  .btn.ghost{border:1px solid var(--line);background:var(--panel);color:var(--text)}
+  .btn:hover{filter:brightness(1.1)}
+
+  .shot{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+  .shot img{max-width:100%;height:auto;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .shot figcaption{color:var(--muted);font-size:.82rem;margin-top:10px}
+
+  h2{font-family:Cinzel,serif;color:var(--gold2);font-size:1.6rem;margin:50px 0 8px}
+  .sub{color:var(--muted);margin-bottom:18px}
+  .features{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .feat{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .feat h3{font-size:1rem;margin-bottom:6px}
+  .feat p{color:var(--muted);font-size:.92rem}
+  .feat.new{border-color:rgba(123,92,255,.55);background:linear-gradient(180deg,rgba(123,92,255,.14),var(--panel))}
+  .tagNew{font-size:.68rem;background:rgba(123,92,255,.25);color:#cbbfff;padding:1px 7px;border-radius:5px;margin-left:6px;vertical-align:middle}
+
+  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);font-size:.92rem}
+  th{color:var(--gold2);font-weight:600;background:var(--panel2)}
+  td{color:var(--muted)}
+  tr:last-child td{border-bottom:none}
+
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+  .box ol,.box ul{padding-left:20px;color:var(--muted)}
+  .box li{margin:5px 0}
+  code{background:#0f1218;color:var(--gold2);padding:2px 6px;border-radius:5px;font-size:.88em}
+  .note{font-size:.82rem;color:var(--muted);margin-top:14px}
+
+  footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:var(--muted);font-size:.9rem;margin-top:60px}
+  footer a{color:var(--gold)}
+  @media (max-width:820px){ header{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <a class="back" href="./">← Todos los addons</a>
+
+  <header>
+    <div>
+      <span class="badge">World of Warcraft 3.3.5a</span>
+      <h1>Recount Aura</h1>
+      <p class="lead">El medidor de <b>daño</b>, <b>sanación</b>, muertes, disipaciones e interrupciones de siempre, ahora <b>100&nbsp;% en español</b> y con el logo de la <b>Comunidad Aura</b> de fondo.</p>
+      <div class="meta">
+        <span>Versión <b>r1127 Aura</b></span>
+        <span>Cliente <b>3.3.5a</b></span>
+        <span>Tamaño <b>620 KB</b></span>
+        <span>Para <b>WowAura</b></span>
+      </div>
+      <div class="actions">
+        <a class="btn gold" href="descargas/Recount-Aura.zip" download>⬇ Descargar .zip</a>
+        <a class="btn ghost" href="https://github.com/diegoleivamiranda/portfolio/tree/main/addons/Recount-Aura/Recount" target="_blank" rel="noopener">&lt;/&gt; Ver el código en GitHub</a>
+      </div>
+    </div>
+
+    <figure class="shot">
+      <img src="img/recount/ventana-principal.png" alt="Ventana principal de Recount Aura mostrando el daño realizado con el logo de Comunidad Aura de fondo" width="338" height="322">
+      <figcaption>Ventana principal en una banda real, con el logo de fondo.</figcaption>
+    </figure>
+  </header>
+
+  <h2>Qué cambió</h2>
+  <p class="sub">Todo lo que se modificó respecto del Recount original (r1127).</p>
+  <div class="features">
+    <div class="feat new"><h3>🇪🇸 Todo en español <span class="tagNew">Nuevo</span></h3><p>Se tradujeron las más de 400 frases del addon. Se ve en español aunque el juego esté en inglés: ventanas, menús, informes al chat y teclas rápidas.</p></div>
+    <div class="feat new"><h3>🛡️ Logo de Comunidad Aura <span class="tagNew">Nuevo</span></h3><p>El logo aparece centrado y semitransparente detrás de las barras de la ventana principal, y se acomoda solo al cambiar el tamaño.</p></div>
+    <div class="feat new"><h3>ℹ️ Panel «Acerca de» <span class="tagNew">Nuevo</span></h3><p>En <em>Interfaz → Accesorios → Recount → Acerca de</em>: créditos, lista de cambios, una casilla para mostrar u ocultar el logo y una barra para su opacidad.</p></div>
+    <div class="feat"><h3>📝 Textos que estaban fijos</h3><p>También se tradujeron los mensajes del chat, las ventanas en tiempo real (DPS de la banda, Latencia…), los nombres de las clases y los gráficos.</p></div>
+    <div class="feat"><h3>👤 Panel de perfiles</h3><p>Las opciones de perfiles están en español sin modificar la librería compartida, así que no afecta a otros addons.</p></div>
+    <div class="feat"><h3>💾 Datos guardados intactos</h3><p>Si ya usabas Recount, tus combates y tu configuración se conservan al actualizar.</p></div>
+  </div>
+
+  <h2>Comandos de chat</h2>
+  <p class="sub">Se escriben en el chat del juego con <code>/rc</code> o <code>/recount</code>. Ahora están en español.</p>
+  <table>
+    <thead><tr><th>Comando</th><th>Qué hace</th><th>Antes era</th></tr></thead>
+    <tbody>
+      <tr><td><code>/rc mostrar</code></td><td>Muestra la ventana principal</td><td><code>/rc show</code></td></tr>
+      <tr><td><code>/rc reiniciar</code></td><td>Borra los datos de combate</td><td><code>/rc reset</code></td></tr>
+      <tr><td><code>/rc pausa</code></td><td>Pausa o reanuda la recolección de datos</td><td><code>/rc pause</code></td></tr>
+      <tr><td><code>/rc config</code></td><td>Abre la configuración</td><td><code>/rc gui</code></td></tr>
+      <tr><td><code>/rc sinc</code></td><td>Activa o desactiva la sincronización</td><td><code>/rc sync</code></td></tr>
+      <tr><td><code>/rc version</code></td><td>Muestra la versión de Recount de la banda</td><td><code>/rc verChk</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Instalación</h2>
+  <div class="box">
+    <ol>
+      <li>Descargá <code>Recount-Aura.zip</code> con el botón de arriba.</li>
+      <li>Cerrá el juego si está abierto.</li>
+      <li>Si ya tenías Recount, renombrá la carpeta <code>Recount</code> vieja (por ejemplo a <code>Recount_viejo</code>) para tener un respaldo.</li>
+      <li>Descomprimí el archivo (clic derecho → <em>Extraer todo…</em>) dentro de <code>World of Warcraft\Interface\AddOns\</code>.</li>
+      <li>Verificá que quede <code>AddOns\Recount\Recount.toc</code>. La carpeta tiene que llamarse exactamente <code>Recount</code> o el logo no carga.</li>
+      <li>Abrí el juego. En la pantalla de personajes, hacé clic en <em>AddOns</em> y verificá que diga <b>Recount (Aura)</b> y esté activado.</li>
+      <li>Ya en el juego, escribí <code>/rc mostrar</code>: vas a ver la ventana en español con el logo de fondo.</li>
+    </ol>
+    <p class="note">World of Warcraft es una marca de Blizzard Entertainment.</p>
+  </div>
+</div>
+
+<footer>
+  Recount original de <strong>Cryect</strong> y <strong>Elsia</strong>. Adaptado y modificado por <strong>Ozmage</strong> para <strong>WowAura</strong> ·
+  <a href="https://diego-leiva.com/" target="_blank" rel="noopener">diego-leiva.com</a>
+</footer>
+</body>
+</html>

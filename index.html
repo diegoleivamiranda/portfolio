@@ -108,6 +108,7 @@
    - iconos:      (opcional) íconos de Wowhead para mostrar en lugar de la captura
    - pagina:      (opcional) página de detalles del addon, ej: "bagnon.html"
    - codigo:      (opcional) enlace a la carpeta del código en GitHub
+   - ajuste:      (opcional) "contain" para mostrar la captura entera sin recortarla
    ========================================================= */
 const addons = [
   {
@@ -138,6 +139,17 @@ const addons = [
     descarga: "descargas/FixItemIcon-v2.0.zip",
     pagina: "fixitemicon.html",
     codigo: "https://github.com/diegoleivamiranda/portfolio/tree/main/addons/FixItemIcon-v2.0/FixItemIcon"
+  },
+  {
+    nombre: "Recount Aura",
+    version: "r1127",
+    descripcion: "Medidor de daño, sanación, muertes, disipaciones e interrupciones. Traducido completamente al español (aunque el juego esté en inglés) y con el logo de la Comunidad Aura de fondo.",
+    tags: ["Combate", "Medidor de daño"],
+    imagen: "img/recount/ventana-principal.png",
+    ajuste: "contain",
+    descarga: "descargas/Recount-Aura.zip",
+    pagina: "recount.html",
+    codigo: "https://github.com/diegoleivamiranda/portfolio/tree/main/addons/Recount-Aura/Recount"
   }
 ];
 
@@ -150,7 +162,7 @@ function pintar(filtro = "") {
   if (!lista.length) { grid.innerHTML = '<p class="empty">No se encontraron addons.</p>'; return; }
   grid.innerHTML = lista.map(a => `
     <article class="card">
-      <a class="shot" ${a.pagina ? `href="${esc(a.pagina)}"` : ""}>${a.imagen ? `<img src="${esc(a.imagen)}" alt="Captura de ${esc(a.nombre)}" loading="lazy">` : a.iconos ? `<span class="icos">${a.iconos.map(i => `<i style="background-image:url(https://wow.zamimg.com/images/wow/icons/large/${esc(i)}.jpg)"></i>`).join("")}</span>` : esc(a.nombre.split(" ")[0])}</a>
+      <a class="shot" ${a.pagina ? `href="${esc(a.pagina)}"` : ""}>${a.imagen ? `<img src="${esc(a.imagen)}"${a.ajuste ? ` style="object-fit:${esc(a.ajuste)}"` : ""} alt="Captura de ${esc(a.nombre)}" loading="lazy">` : a.iconos ? `<span class="icos">${a.iconos.map(i => `<i style="background-image:url(https://wow.zamimg.com/images/wow/icons/large/${esc(i)}.jpg)"></i>`).join("")}</span>` : esc(a.nombre.split(" ")[0])}</a>
       <div class="body">
         <div class="top"><h2>${esc(a.nombre)}</h2><span class="ver">${esc(a.version)}</span></div>
         <div class="tags">${a.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
