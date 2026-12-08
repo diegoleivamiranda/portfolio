@@ -142,6 +142,7 @@ local LIB_FILTER_GROUP = bit_bor(LIB_FILTER_PARTY, LIB_FILTER_RAID)
 						Interrupts=0,
 						Dispels=0,
 						Dispelled=0,
+						Spellsteals=0, -- [Aura] robos de hechizo
 						ActiveTime=0,
 						TimeHeal=0,
 						TimeDamage=0,
@@ -981,6 +982,7 @@ function Recount:ResetFightData2(data)
 	data.Interrupts=0
 	data.Dispels=0
 	data.Dispelled=0
+	data.Spellsteals=0 -- [Aura] robos de hechizo
 	data.ActiveTime=0
 	data.TimeHeal=0
 	data.TimeDamage=0
@@ -1021,6 +1023,7 @@ function Recount:InitFightData(data)
 	data.Interrupts=0
 	data.Dispels=0
 	data.Dispelled=0
+	data.Spellsteals=0 -- [Aura] robos de hechizo
 	data.ActiveTime=0
 	data.TimeHeal=0
 	data.TimeDamage=0

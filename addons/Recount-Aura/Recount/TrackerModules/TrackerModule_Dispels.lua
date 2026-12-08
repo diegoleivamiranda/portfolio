@@ -36,10 +36,11 @@ function Recount:SpellAuraDispelledStolen(timestamp, eventtype, srcGUID, srcName
 	end
 	local ability = extraSpellName .. " (" .. spellName .. ")"
 
-	Recount:AddDispelData(srcName, dstName, ability, srcGUID, srcFlags, dstGUID, dstFlags, extraSpellId)
+	-- [Aura] SPELL_STOLEN = Robar hechizo (mago): se cuenta como disipación y además aparte
+	Recount:AddDispelData(srcName, dstName, ability, srcGUID, srcFlags, dstGUID, dstFlags, extraSpellId, eventtype == "SPELL_STOLEN")
 end
 
-function Recount:AddDispelData(source, victim, ability,srcGUID,srcFlags,dstGUID,dstFlags,spellId)
+function Recount:AddDispelData(source, victim, ability,srcGUID,srcFlags,dstGUID,dstFlags,spellId,isSteal)
 	
         --Friendly fire interrupt? (Duels)
         local FriendlyFire = Recount:IsFriendlyFire(srcFlags,dstFlags)
@@ -79,6 +80,9 @@ function Recount:AddDispelData(source, victim, ability,srcGUID,srcFlags,dstGUID,
 
 	      Recount:AddCurrentEvent(sourceData, "MISC", false,nil,Recount.cleventtext)
 	      Recount:AddAmount(sourceData,"Dispels",1)
+	      if isSteal then
+	         Recount:AddAmount(sourceData,"Spellsteals",1) -- [Aura]
+	      end
 	      Recount:AddTableDataSum(sourceData,"DispelledWho",victim,ability,1)
 	   end
 
@@ -131,6 +135,12 @@ function TooltipFuncs:Dispels(name,data)
 	GameTooltip:ClearLines()
 	GameTooltip:AddLine(name)
 	Recount:AddSortedTooltipData(L["Top 3"].." "..L["Dispelled"],data and data.Fights[Recount.db.profile.CurDataSet] and data.Fights[Recount.db.profile.CurDataSet].DispelledWho,3)
+	-- [Aura] Robos de hechizo (Robar hechizo del mago), incluidos en el total de disipaciones
+	local fight = data and data.Fights and data.Fights[Recount.db.profile.CurDataSet]
+	local steals = fight and fight.Spellsteals or 0
+	if steals > 0 then
+		GameTooltip:AddDoubleLine(L["Spellsteals"]..":", steals, 1,0.82,0, 1,1,1)
+	end
 	GameTooltip:AddLine("<"..L["Click for more Details"]..">",0,0.9,0)
 end
 
