@@ -74,6 +74,23 @@ local function CreateAuraLogo()
 	Recount:UpdateAuraLogo()
 end
 
+-- Deslizador de opacidad del logo (se usa en los dos paneles «Acerca de»)
+local function CreateAlphaSlider(parent, name, width)
+	local slider = CreateFrame("Slider", name, parent, "OptionsSliderTemplate")
+	slider:SetWidth(width)
+	slider:SetMinMaxValues(0.15, 1)
+	slider:SetValueStep(0.05)
+	_G[name .. "Low"]:SetText("15%")
+	_G[name .. "High"]:SetText("100%")
+	slider:SetScript("OnValueChanged", function(self, value)
+		value = math.floor(value * 100 + 0.5) / 100
+		GetSettings().alpha = value
+		_G[self:GetName() .. "Text"]:SetText(L["Logo Transparency"] .. ": " .. math.floor(value * 100 + 0.5) .. "%")
+		Recount:UpdateAuraLogo()
+	end)
+	return slider
+end
+
 -- Panel "Acerca de" (Interfaz > Accesorios > Recount > Acerca de)
 local function CreateAboutPanel()
 	local panel = CreateFrame("Frame", "RecountAuraAboutPanel", UIParent)
@@ -105,19 +122,8 @@ local function CreateAboutPanel()
 	changes:SetText(L["AboutChanges"])
 
 	-- Deslizador: opacidad del logo
-	local slider = CreateFrame("Slider", "RecountAuraLogoAlpha", panel, "OptionsSliderTemplate")
+	local slider = CreateAlphaSlider(panel, "RecountAuraLogoAlpha", 220)
 	slider:SetPoint("TOPLEFT", changes, "BOTTOMLEFT", 4, -34)
-	slider:SetWidth(220)
-	slider:SetMinMaxValues(0.15, 1)
-	slider:SetValueStep(0.05)
-	_G[slider:GetName() .. "Low"]:SetText("15%")
-	_G[slider:GetName() .. "High"]:SetText("100%")
-	slider:SetScript("OnValueChanged", function(self, value)
-		value = math.floor(value * 100 + 0.5) / 100
-		GetSettings().alpha = value
-		_G[self:GetName() .. "Text"]:SetText(L["Logo Transparency"] .. ": " .. math.floor(value * 100 + 0.5) .. "%")
-		Recount:UpdateAuraLogo()
-	end)
 
 	local original = panel:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
 	original:SetPoint("TOPLEFT", slider, "BOTTOMLEFT", -6, -24)
@@ -129,6 +135,51 @@ local function CreateAboutPanel()
 	end)
 
 	InterfaceOptions_AddCategory(panel)
+end
+
+-- Pestaña "Acerca de" dentro de la ventana "Configurar Recount" (GUI_Config.lua)
+-- Muestra la misma información que el panel de Interfaz.
+function Recount:CreateAuraConfigTab(theFrame)
+	-- Fondo opaco para tapar las líneas divisorias de las otras pestañas
+	local bg = theFrame:CreateTexture(nil, "BACKGROUND")
+	bg:SetPoint("TOPLEFT", theFrame, "TOPLEFT", 2, -34)
+	bg:SetPoint("BOTTOMRIGHT", theFrame:GetParent(), "BOTTOMRIGHT", -3, 5)
+	bg:SetTexture(24/255, 24/255, 24/255, 1)
+
+	local logo = theFrame:CreateTexture(nil, "ARTWORK")
+	logo:SetTexture(LOGO_TEXTURE)
+	logo:SetWidth(220)
+	logo:SetHeight(220 * LOGO_RATIO)
+	logo:SetPoint("TOPLEFT", theFrame, "TOPLEFT", 14, -44)
+
+	local slider = CreateAlphaSlider(theFrame, "RecountAuraConfigLogoAlpha", 190)
+	slider:SetPoint("TOP", logo, "BOTTOM", 0, -30)
+
+	local title = theFrame:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+	title:SetPoint("TOPLEFT", theFrame, "TOPLEFT", 250, -44)
+	title:SetText(L["AboutTitle"])
+
+	local credits = theFrame:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+	credits:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -8)
+	credits:SetText(L["AboutCredits"])
+
+	local version = theFrame:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+	version:SetPoint("TOPLEFT", credits, "BOTTOMLEFT", 0, -6)
+	version:SetText(L["Version"] .. ": r" .. tostring(Recount.Version or "?") .. " (WowAura)")
+
+	local changes = theFrame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+	changes:SetPoint("TOPLEFT", version, "BOTTOMLEFT", 0, -12)
+	changes:SetWidth(335)
+	changes:SetJustifyH("LEFT")
+	changes:SetText(L["AboutChanges"])
+
+	local original = theFrame:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+	original:SetPoint("TOPLEFT", changes, "BOTTOMLEFT", 0, -14)
+	original:SetText(L["AboutOriginal"])
+
+	theFrame:SetScript("OnShow", function()
+		slider:SetValue(GetSettings().alpha)
+	end)
 end
 
 -- Se ejecuta justo después de que Recount crea su ventana principal y sus menús

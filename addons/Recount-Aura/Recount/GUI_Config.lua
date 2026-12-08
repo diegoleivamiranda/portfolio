@@ -1280,6 +1280,10 @@ function me:HideOptions()
 	me.ConfigWindow.Window.Tab.Background:SetVertexColor(1.0,0.2,0.2)
 	me.ConfigWindow.ColorOpt:Hide()
 	me.ConfigWindow.ColorOpt.Tab.Background:SetVertexColor(1.0,0.2,0.2)
+	if me.ConfigWindow.About then -- [Aura]
+		me.ConfigWindow.About:Hide()
+		me.ConfigWindow.About.Tab.Background:SetVertexColor(1.0,0.2,0.2)
+	end
 end
 
 
@@ -1404,6 +1408,36 @@ function me:CreateWindowOptions(parent)
 	theFrame:Hide()
 end
 
+-- [Aura] Pestaña "Acerca de" (logo, créditos, versión y cambios)
+function me:CreateAboutOptions(parent)
+	local theFrame=CreateFrame("FRAME",nil,parent)
+	parent.About=theFrame
+
+	theFrame:SetPoint("TOPLEFT",parent,"TOPLEFT",0,-22)
+	theFrame:SetPoint("BOTTOMRIGHT",parent,"BOTTOMRIGHT",0,0)
+
+	local Tab=CreateFrame("FRAME",nil,parent)
+	parent.About.Tab=Tab
+
+	Tab:SetWidth(100)
+	Tab:SetHeight(18)
+	Tab:SetPoint("TOPLEFT", parent, "TOPLEFT",412,-35)
+	Tab:EnableMouse(true)
+	Tab:SetScript("OnMouseDown",function(this) me:HideOptions();theFrame:Show();this.Background:SetVertexColor(0.2,1.0,0.2) end)
+	Tab.Text=Tab:CreateFontString(nil,"OVERLAY","GameFontNormal")
+	Tab.Text:SetPoint("CENTER",Tab,"CENTER")
+	Tab.Text:SetText(L["About"])
+	Tab.Background=Tab:CreateTexture(nil,"BACKGROUND")
+	Tab.Background:SetTexture(1,1,1,0.3)
+	Tab.Background:SetVertexColor(1.0,0.2,0.2)
+	Tab.Background:SetAllPoints(Tab)
+
+	if Recount.CreateAuraConfigTab then
+		Recount:CreateAuraConfigTab(theFrame)
+	end
+	theFrame:Hide()
+end
+
 function me:CreateConfigWindow()
 	me.ConfigWindow=Recount:CreateFrame("Recount_ConfigWindow",L["Config Recount"],286+16,600)
 
@@ -1419,6 +1453,7 @@ function me:CreateConfigWindow()
 	me:CreateAppearanceOptions(theFrame)
 	me:CreateWindowOptions(theFrame)
 	me:CreateColorOptions(theFrame)
+	me:CreateAboutOptions(theFrame) -- [Aura]
 	
 	--Need to add it to our window ordering system
 	Recount:AddWindow(theFrame)
