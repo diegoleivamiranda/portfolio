@@ -1921,7 +1921,7 @@ function Recount:OnInitialize()
 
 	Recount.consoleOptions2.args.profile = LibStub("AceDBOptions-3.0"):GetOptionsTable(Recount.db)
 	if Recount.AuraTranslateProfileOptions then Recount:AuraTranslateProfileOptions(Recount.consoleOptions2.args.profile) end -- [Aura] perfiles en español
-	LibStub("AceConfig-3.0"):RegisterOptionsTable("Recount", Recount.consoleOptions2, "recount")
+	LibStub("AceConfig-3.0"):RegisterOptionsTable("Recount", Recount.consoleOptions2, {"recount", "rec"}) -- [Aura] /rec como atajo de /recount
 	LibStub("AceConfigRegistry-3.0"):RegisterOptionsTable("Recount Report",Recount.consoleOptions2.args.report)
 	LibStub("AceConfigRegistry-3.0"):RegisterOptionsTable("Recount Realtime",Recount.consoleOptions2.args.realtime)
  	LibStub("AceConfigRegistry-3.0"):RegisterOptionsTable("Recount Blizz", Recount.consoleOptions)
