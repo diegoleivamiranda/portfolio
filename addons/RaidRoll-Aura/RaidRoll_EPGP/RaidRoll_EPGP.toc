@@ -1,0 +1,12 @@
+## Interface: 30300
+## X-Compatible-With: 40000
+## Title: Raid Roll - EPGP |cFF69CCF0(Aura)|r
+## Author: Musou - Adaptado y modificado por Ozmage para WowAura
+## Notes: Seguimiento de EPGP para Raid Roll.|nAdaptado y modificado por Ozmage para WowAura
+## email: killerpet@gmail.com
+## Dependencies: RaidRoll
+
+
+RaidRoll_EPGP.lua
+
+

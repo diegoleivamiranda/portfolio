@@ -1,0 +1,12 @@
+## Interface: 30300
+## X-Compatible-With: 40000
+## Title: Raid Roll - Ventana de botín |cFF69CCF0(Aura)|r
+## Author: Musou - Adaptado y modificado por Ozmage para WowAura
+## Notes: Muestra una ventana con el botín de los jefes y mensajes personalizables para repartirlo.|nAdaptado y modificado por Ozmage para WowAura
+## email: killerpet@gmail.com
+## Dependencies: RaidRoll
+
+
+RaidRoll_LootTracker.lua
+
+

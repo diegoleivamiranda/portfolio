@@ -1,0 +1,19 @@
+## Interface: 30300
+## X-Compatible-With: 40000
+## Title: Raid Roll |cFF69CCF0(Comunidad Aura)|r
+## Author: Musou - Adaptado y modificado por Ozmage para WowAura
+## Version: Aura 1.2
+## Notes: Sorteos y seguimiento de tiradas de banda, en español, con registro de botín de Aura.|nAdaptado y modificado por Ozmage para WowAura
+## email: killerpet@gmail.com
+## SavedVariables: RaidRoll_DB,RaidRoll_DBPC,RaidRoll_AuraLog
+## SavedVariablesPerCharacter: RR_Accept_All_Rolls,RR_Track_Unannounced_Rolls,RR_Roll_Tracking_Enabled,RR_AllowExtraRolls,RR_Show_Ranks,RR_RankPriority,RR_ExtraWidth,RR_ShowGroupNumber,RR_RollFrameHeight
+
+
+Libs\LibStub\LibStub.lua
+Libs\CallbackHandler-1.0\CallbackHandler-1.0.lua
+Libs\CallbackHandler-1.0\CallbackHandler-1.0.xml
+Libs\LibDataBroker-1.1\LibDataBroker-1.1.lua
+
+RaidRoll.xml
+
+
