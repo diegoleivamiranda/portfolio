@@ -36,7 +36,8 @@
   .card:hover{transform:translateY(-4px);border-color:rgba(224,180,90,.55)}
   .shot{aspect-ratio:16/9;background:#0f1218;display:flex;align-items:center;justify-content:center;color:#3c4558;
     font-family:Cinzel,serif;font-size:1.6rem;border-bottom:1px solid var(--line)}
-  .shot img{width:100%;height:100%;object-fit:cover}
+  .shot{position:relative;overflow:hidden}
+  .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
   .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
   .card h2{font-family:Cinzel,serif;font-size:1.25rem;color:var(--gold2)}
@@ -125,7 +126,8 @@ const addons = [
     version: "v1.0",
     descripcion: "Asigna un número a cada miembro de la banda, hace la tirada y anuncia al ganador. También registra las tiradas de los jugadores para el botín.",
     tags: ["Bandas", "Botín"],
-    imagen: "",
+    imagen: "img/raidroll/registro-botin.png",
+    ajuste: "contain",
     descarga: ""
   },
   {
@@ -149,6 +151,65 @@ const addons = [
     descarga: "descargas/Recount-Aura.zip",
     pagina: "recount.html",
     codigo: "https://github.com/diegoleivamiranda/portfolio/tree/main/addons/Recount-Aura/Recount"
+  },
+  {
+    nombre: "Skada Aura",
+    version: "1.10.01",
+    descripcion: "Medidor de daño, sanación, amenaza, muertes y disipaciones, liviano y modular. En español, con el logo de la Comunidad Aura y un tema oscuro con los colores de WowAura.",
+    tags: ["Combate", "Medidor de daño"],
+    imagen: "img/skada/ventana-principal.png",
+    ajuste: "contain",
+    descarga: "descargas/Skada-Aura.zip",
+    pagina: "skada.html",
+    codigo: "https://github.com/diegoleivamiranda/portfolio/tree/main/addons/Skada-Aura"
+  },
+  {
+    nombre: "BLT Aura",
+    version: "En preparación",
+    descripcion: "Sigue los tiempos de reutilización importantes de la banda (Heroísmo, Reencarnación, Supresión de dolor…) y avisa cuando se usan o están listos.",
+    tags: ["Bandas", "Tiempos de reutilización"],
+    imagen: "",
+    descarga: ""
+  },
+  {
+    nombre: "oRA3 Aura",
+    version: "En preparación",
+    descripcion: "Herramientas para líderes de banda: comprobación de listos, durabilidad y resistencias del grupo, tanques principales y más.",
+    tags: ["Bandas", "Liderazgo"],
+    imagen: "",
+    descarga: ""
+  },
+  {
+    nombre: "WeakAuras Aura",
+    version: "En preparación",
+    descripcion: "Alertas visuales a medida: íconos, barras y textos para beneficios, perjuicios, tiempos de reutilización y mecánicas de jefes.",
+    tags: ["Interfaz", "Alertas"],
+    imagen: "",
+    descarga: ""
+  },
+  {
+    nombre: "Omen Aura",
+    version: "En preparación",
+    descripcion: "Medidor de amenaza: muestra quién está más cerca de quitarle el objetivo al tanque.",
+    tags: ["Combate", "Amenaza"],
+    imagen: "",
+    descarga: ""
+  },
+  {
+    nombre: "Cheese Aura",
+    version: "En preparación",
+    descripcion: "Próximamente, traducido al español y con el sello de la Comunidad Aura.",
+    tags: ["Próximamente"],
+    imagen: "",
+    descarga: ""
+  },
+  {
+    nombre: "DebuffFilter Aura",
+    version: "En preparación",
+    descripcion: "Filtra los beneficios y perjuicios que te interesan y los muestra donde quieras en la pantalla.",
+    tags: ["Interfaz", "Auras"],
+    imagen: "",
+    descarga: ""
   }
 ];
 

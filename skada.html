@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skada Aura · Addons WowAura</title>
+<meta name="description" content="Skada para World of Warcraft 3.3.5a en español, con el logo de Comunidad Aura y un tema oscuro con los colores de WowAura.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0d12; --panel:#141821; --panel2:#1a1f2b; --line:#262d3b;
+    --text:#e6e8ee; --muted:#9aa3b5; --gold:#e0b45a; --gold2:#f5d58a; --aura:#7b5cff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;
+    background-image:radial-gradient(ellipse at top,rgba(123,92,255,.18),transparent 60%);min-height:100vh}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  .back{display:inline-block;margin-top:26px;color:var(--muted);text-decoration:none;font-size:.95rem}
+  .back:hover{color:var(--gold)}
+
+  header{padding:30px 0 10px;display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center}
+  .badge{display:inline-block;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);
+    border:1px solid rgba(224,180,90,.4);padding:4px 12px;border-radius:999px;margin-bottom:14px}
+  h1{font-family:Cinzel,serif;font-weight:800;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.1;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);margin:14px 0 18px;font-size:1.05rem}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+  .meta span{font-size:.8rem;border:1px solid var(--line);background:var(--panel);padding:3px 10px;border-radius:7px;color:var(--muted)}
+  .meta b{color:var(--text);font-weight:600}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:10px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap}
+  .btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1306}
+  .btn.ghost{border:1px solid var(--line);background:var(--panel);color:var(--text)}
+  .btn:hover{filter:brightness(1.1)}
+
+  .shot{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+  .shot img{max-width:100%;height:auto;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .shot figcaption{color:var(--muted);font-size:.82rem;margin-top:10px}
+
+  h2{font-family:Cinzel,serif;color:var(--gold2);font-size:1.6rem;margin:50px 0 8px}
+  .sub{color:var(--muted);margin-bottom:18px}
+  .features{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .feat{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .feat h3{font-size:1rem;margin-bottom:6px}
+  .feat p{color:var(--muted);font-size:.92rem}
+  .feat.new{border-color:rgba(123,92,255,.55);background:linear-gradient(180deg,rgba(123,92,255,.14),var(--panel))}
+  .tagNew{font-size:.68rem;background:rgba(123,92,255,.25);color:#cbbfff;padding:1px 7px;border-radius:5px;margin-left:6px;vertical-align:middle}
+
+  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);font-size:.92rem}
+  th{color:var(--gold2);font-weight:600;background:var(--panel2)}
+  td{color:var(--muted)}
+  tr:last-child td{border-bottom:none}
+
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+  .box ol,.box ul{padding-left:20px;color:var(--muted)}
+  .box li{margin:5px 0}
+  code{background:#0f1218;color:var(--gold2);padding:2px 6px;border-radius:5px;font-size:.88em}
+  .note{font-size:.82rem;color:var(--muted);margin-top:14px}
+
+  .gallery{columns:2 300px;column-gap:16px}
+  .gallery figure{break-inside:avoid;margin:0 0 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .gallery img{width:100%;display:block}
+  .gallery figcaption{padding:9px 12px;font-size:.85rem;color:var(--muted)}
+
+  footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:var(--muted);font-size:.9rem;margin-top:60px}
+  footer a{color:var(--gold)}
+  @media (max-width:820px){ header{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <a class="back" href="./">← Todos los addons</a>
+
+  <header>
+    <div>
+      <span class="badge">World of Warcraft 3.3.5a</span>
+      <h1>Skada Aura</h1>
+      <p class="lead">Medidor de <b>daño</b>, <b>sanación</b>, amenaza, muertes, disipaciones e interrupciones, liviano y modular. En español y con un tema oscuro con los colores de <b>WowAura</b>.</p>
+      <div class="meta">
+        <span>Versión <b>1.10.01 Aura</b></span>
+        <span>Cliente <b>3.3.5a</b></span>
+        <span>Tamaño <b>1,4 MB</b></span>
+        <span>Para <b>WowAura</b></span>
+      </div>
+      <div class="actions">
+        <a class="btn gold" href="descargas/Skada-Aura.zip" download>⬇ Descargar .zip</a>
+        <a class="btn ghost" href="https://github.com/diegoleivamiranda/portfolio/tree/main/addons/Skada-Aura" target="_blank" rel="noopener">&lt;/&gt; Ver el código en GitHub</a>
+      </div>
+    </div>
+
+    <figure class="shot">
+      <img src="img/skada/ventana-principal.png" alt="Ventana de Skada Aura mostrando el DPS de la banda" width="279" height="285">
+      <figcaption>Ventana de DPS en una banda real.</figcaption>
+    </figure>
+  </header>
+
+  <h2>Qué cambió</h2>
+  <p class="sub">Todo lo que se modificó respecto del Skada original (1.8.87).</p>
+  <div class="features">
+    <div class="feat new"><h3>🌑 Tema «WowAura (oscuro)» <span class="tagNew">Nuevo</span></h3><p>Un tema con el diseño oscuro de wowaura.com: fondo negro, títulos en el azul de la web, bordes finos y la misma fuente.</p></div>
+    <div class="feat new"><h3>🧹 Barra de título más limpia <span class="tagNew">Nuevo</span></h3><p>Se quitó el botón «Informar» de la barra de título. Para informar los datos al chat, usá el menú del botón de configuración.</p></div>
+    <div class="feat"><h3>🔮 Robos de hechizo</h3><p>En el modo <em>Disipaciones</em> se ve qué beneficios robó cada mago y a quién, por ejemplo en los Campeones de facción de la Prueba del Cruzado.</p></div>
+    <div class="feat"><h3>💾 Datos guardados intactos</h3><p>Si ya usabas Skada, tus ventanas, combates y configuración se conservan al actualizar.</p></div>
+  </div>
+
+  <h2>Cómo poner el tema oscuro</h2>
+  <div class="box">
+    <ol>
+      <li>Dentro del juego, escribí <code>/skada config</code> y apretá Enter.</li>
+      <li>Andá a <em>Ventanas</em>, elegí tu ventana y abrí la pestaña <em>Temas</em>.</li>
+      <li>En <em>Tema</em>, elegí <b>WowAura (oscuro)</b>. En <em>Ventana</em>, elegí tu ventana (por ejemplo «Skada»).</li>
+      <li>Hacé clic en <em>Aplicar</em>.</li>
+    </ol>
+  </div>
+
+  <h2>Comandos de chat</h2>
+  <p class="sub">Se escriben en el chat del juego.</p>
+  <table>
+    <thead><tr><th>Comando</th><th>Qué hace</th></tr></thead>
+    <tbody>
+      <tr><td><code>/skada toggle</code></td><td>Muestra u oculta las ventanas</td></tr>
+      <tr><td><code>/skada show</code></td><td>Muestra las ventanas</td></tr>
+      <tr><td><code>/skada hide</code></td><td>Oculta las ventanas</td></tr>
+      <tr><td><code>/skada reset</code></td><td>Borra los datos de combate</td></tr>
+      <tr><td><code>/skada config</code></td><td>Abre la configuración</td></tr>
+      <tr><td><code>/skada new</code></td><td>Empieza un segmento nuevo</td></tr>
+      <tr><td><code>/skada about</code></td><td>Abre la información del addon</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Instalación</h2>
+  <div class="box">
+    <ol>
+      <li>Descargá <code>Skada-Aura.zip</code> con el botón de arriba.</li>
+      <li>Cerrá el juego si está abierto.</li>
+      <li>Si ya tenías Skada, borrá las carpetas <code>Skada</code>, <code>SkadaImprovement</code> y <code>SkadaStorage</code> de <code>World of Warcraft\Interface\AddOns\</code>.</li>
+      <li>Descomprimí el archivo (clic derecho → <em>Extraer todo…</em>) y copiá las tres carpetas dentro de <code>World of Warcraft\Interface\AddOns\</code>.</li>
+      <li>Verificá que quede <code>AddOns\Skada\Skada.toc</code>.</li>
+      <li>Abrí el juego. En la pantalla de personajes, hacé clic en <em>AddOns</em> y verificá que diga <b>Skada (Aura)</b> y esté activado.</li>
+    </ol>
+    <p class="note">World of Warcraft es una marca de Blizzard Entertainment.</p>
+  </div>
+</div>
+
+<footer>
+  Skada original de <strong>Kader</strong>, basado en el trabajo de <strong>Zarnivoop</strong>. Adaptado y modificado por <a href="https://diego-leiva.com/" target="_blank" rel="noopener"><strong>Ozmage</strong></a> para <a href="http://wowaura.com/" target="_blank" rel="noopener"><strong>WowAura</strong></a>
+</footer>
+</body>
+</html>
